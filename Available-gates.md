@@ -172,3 +172,10 @@ The parameters are shown in order, so when using for example the U gate, it will
   * ϕ: an angle
 * Matrix: Same as the Phase-Shift gate
 
+## Swap Gate:
+* Description: adadadada
+* Aliases:
+  * u1
+* Parameters:
+  * ϕ: an angle
+* Matrix: Same as the Phase-Shift gate
