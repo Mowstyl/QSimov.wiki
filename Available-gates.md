@@ -10,7 +10,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * X
   * Not
 * No parameters
-* Matrix
+* Matrix:
 
 | 0 | 1 |
 |:-:|:-:|
@@ -21,7 +21,7 @@ The parameters are shown in order, so when using for example the U gate, it will
 * Aliases:
   * Y
 * No parameters
-* Matrix
+* Matrix:
 
 | 0 | -i |
 |:-:|:--:|
@@ -32,7 +32,7 @@ The parameters are shown in order, so when using for example the U gate, it will
 * Aliases:
   * Z
 * No parameters
-* Matrix
+* Matrix:
 
 | 1 |  0 |
 |:-:|:--:|
@@ -43,7 +43,7 @@ The parameters are shown in order, so when using for example the U gate, it will
 * Aliases:
   * H
 * No parameters
-* Matrix
+* Matrix:
 
 | 1/√2 |  1/√2 |
 |:----:|:-----:|
@@ -56,7 +56,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * sqrtx
   * v
 * No parameters
-* Matrix
+* Matrix:
 
 | 0.5 + 0.5i | 0.5 - 0.5i |
 |:----------:|:----------:|
@@ -70,7 +70,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * phasechange
 * Parameters:
   * ϕ: the angle
-* Matrix
+* Matrix:
 
 | 1 |    0   |
 |:-:|:------:|
@@ -82,7 +82,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * Rx
 * Parameters:
   * ϕ: the angle
-* Matrix
+* Matrix:
 
 |   cos(ϕ/2)  | -i*sin(ϕ/2) |
 |:-----------:|:-----------:|
@@ -94,7 +94,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * Ry
 * Parameters:
   * ϕ: the angle
-* Matrix
+* Matrix:
 
 | cos(ϕ/2) | -sin(ϕ/2) |
 |:--------:|:---------:|
@@ -106,11 +106,11 @@ The parameters are shown in order, so when using for example the U gate, it will
   * Rz
 * Parameters:
   * ϕ: the angle
-* Matrix
+* Matrix:
 
-| e^(i*-ϕ/2) |     0     |
+| e^(-iϕ/2) |     0     |
 |:----------:|:---------:|
-|      0     | e^(i*ϕ/2) |
+|      0     | e^(iϕ/2) |
 
 ## Root of the Unity gate:
 * Description: family of single-qubit gates used in the QFT
@@ -130,7 +130,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * partialdeutsch
 * Parameters:
   * ϕ: the angle
-* Matrix
+* Matrix:
 
 | i*cos(ϕ) |  sin(ϕ)  |
 |:--------:|:--------:|
@@ -145,7 +145,7 @@ The parameters are shown in order, so when using for example the U gate, it will
   * θ: an angle
   * ϕ: an angle
   * λ: an angle
-* Matrix
+* Matrix:
 
 |      cos(θ/2)     |   -e^(iλ) * sin(θ/2)  |
 |:-----------------:|:---------------------:|
@@ -158,7 +158,7 @@ The parameters are shown in order, so when using for example the U gate, it will
 * Parameters:
   * ϕ: an angle
   * λ: an angle
-* Matrix
+* Matrix:
 
 |      1/√2     |   -e^(iλ) * 1/√2  |
 |:-------------:|:-----------------:|
@@ -173,9 +173,56 @@ The parameters are shown in order, so when using for example the U gate, it will
 * Matrix: Same as the Phase-Shift gate
 
 ## Swap Gate:
-* Description: adadadada
+* Description: swaps two qubits (therefore it is a two qubit gate)
 * Aliases:
-  * u1
+  * swap
+* No parameters
+* Matrix:
+
+| 1 | 0 | 0 | 0 |
+|:-:|:-:|:-:|:-:|
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 0 | 0 | 1 |
+
+## iSwap Gate:
+* Description: swap that does something to the imaginary part (therefore it is a two qubit gate)
+* Aliases:
+  * iswap
+* No parameters
+* Matrix:
+
+| 1 | 0 | 0 | 0 |
+|:-:|:-:|:-:|:-:|
+| 0 | 0 | i | 0 |
+| 0 | i | 0 | 0 |
+| 0 | 0 | 0 | 1 |
+
+## √Swap Gate:
+* Description: two applications of this gate lead to the same results as applying a Swap
+* Aliases:
+  * sqrtswap
+* No parameters
+* Matrix:
+
+| 1 |      0     |      0     | 0 |
+|:-:|:----------:|:----------:|:-:|
+| 0 | 0.5 + 0.5i | 0.5 - 0.5i | 0 |
+| 0 | 0.5 - 0.5i | 0.5 + 0.5i | 0 |
+| 0 |      0     |      0     | 1 |
+
+## Issing XX coupling gate:
+* Description: 2-qubit gate that is implemented natively in some trapped-ion quantum computers
+* Aliases:
+  * xx
+  * issingx
+  * issingxx
 * Parameters:
   * ϕ: an angle
-* Matrix: Same as the Phase-Shift gate
+* Matrix:
+
+|       1/√2      |    0    |    0    | -i*e^(iϕ)*1/√2 |
+|:---------------:|:-------:|:-------:|:--------------:|
+|        0        |   1/√2  | -i*1/√2 |        0       |
+|        0        | -i*1/√2 |   1/√2  |        0       |
+| -i*e^(-iϕ)*1/√2 |    0    |    0    |      1/√2      |
