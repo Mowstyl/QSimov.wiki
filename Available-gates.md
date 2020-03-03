@@ -118,3 +118,33 @@ The QSimov library lets you use a wide set of quantum gates, with aliases to let
 * Parameters:
   * n: refers to the nth root of the unity
 * Matrix: Phase shift with ϕ = 2𝜋/2^n
+
+## Half-Deutsch Gate:
+* Description: family of single-qubit gates where C-C-HalfDeutsch is the so called Deutsch gate. Therefore it will probably be used in its double controlled form
+* Aliases:
+  * d
+  * deutsch
+  * halfdeutsch
+  * partialdeutsch
+* Parameters:
+  * ϕ: the angle
+* Matrix
+
+| i*cos(ϕ) |  sin(ϕ)  |
+|:--------:|:--------:|
+|  sin(ϕ)  | i*cos(ϕ) |
+
+## U Gate:
+* Description: family of single-qubit gates from which any other single qubit gate can be obtained
+* Aliases:
+  * u
+  * u3
+* Parameters:
+  * θ: an angle
+  * ϕ: an angle
+  * λ: an angle
+* Matrix
+
+|      cos(θ/2)     |   -e^(iλ) * sin(θ/2)  |
+|:-----------------:|:---------------------:|
+| e^(iϕ) * sin(θ/2) | e^(i(ϕ+λ)) * cos(θ/2) |
