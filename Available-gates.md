@@ -1,6 +1,7 @@
 # Available gates
 
 The QSimov library lets you use a wide set of quantum gates, with aliases to let you use the same gate with different names. This helps people that may have learned quantum computing from other sources.
+
 The parameters are shown in order, so when using for example the U gate, it will be written like *U(θ, ϕ, λ)*, changing θ, ϕ and λ with the desired angles in radians.
 
 ## X Gate:
@@ -149,3 +150,25 @@ The parameters are shown in order, so when using for example the U gate, it will
 |      cos(θ/2)     |   -e^(iλ) * sin(θ/2)  |
 |:-----------------:|:---------------------:|
 | e^(iϕ) * sin(θ/2) | e^(i(ϕ+λ)) * cos(θ/2) |
+
+## U2 Gate:
+* Description: family of single-qubit gates where U2(ϕ, λ) = U(𝜋/2, ϕ, λ)
+* Aliases:
+  * u2
+* Parameters:
+  * ϕ: an angle
+  * λ: an angle
+* Matrix
+
+|      1/√2     |   -e^(iλ) * 1/√2  |
+|:-------------:|:-----------------:|
+| e^(iϕ) * 1/√2 | e^(i(ϕ+λ)) * 1/√2 |
+
+## U1 Gate:
+* Description: family of single-qubit gates with the same effects as the Phase-Shift gate. No observable differences
+* Aliases:
+  * u1
+* Parameters:
+  * ϕ: an angle
+* Matrix: Same as the Phase-Shift gate
+
