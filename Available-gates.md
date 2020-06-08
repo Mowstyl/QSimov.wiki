@@ -1,5 +1,3 @@
-# Available gates
-
 The QSimov library lets you use a wide set of quantum gates, with aliases to let you use the same gate with different names. This helps people that may have learned quantum computing from other sources.
 
 The parameters are shown in order, so when using for example the U gate, it will be written like *U(θ, ϕ, λ)*, changing θ, ϕ and λ with the desired angles in radians.
