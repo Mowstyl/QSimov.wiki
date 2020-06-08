@@ -15,3 +15,4 @@ A high level data structure that represents a circuit composed by gates and meas
   * iterations: Default = 1. How many times the circuit has to be executed. Can only be used when qubits is a number or an iterable
   * qmachine: Default = None. The name of the connector to use when executing. If None or "local" specified, QSimov will be used to execute the circuit
   * args: Default = {"useSystem": True}. The args to be sent to the connector
+  * return -> Whatever the specified connector returns, read the connector documentation to know the details
