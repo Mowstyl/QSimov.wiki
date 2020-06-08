@@ -1,4 +1,4 @@
-# Available gates
+# Available connectors
 
 The QSimov library currently supports simulating with its own system, but some connectors may be added in the future.
 
