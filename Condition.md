@@ -1,4 +1,4 @@
-A high level data structure that represents a condition "if _condition_ then _ifcase_ else _elcase_". Used in measurements
+A high level data structure that represents a condition "if _condition_ then _ifcase_ else _elcase_". Used in measurements.
 
 # Constructors
 * Condition(List cond, Condition/QCircuit/QGate ifcase, Condition/QCircuit/QGate elcase, Integer typeif, Integer typeel)
