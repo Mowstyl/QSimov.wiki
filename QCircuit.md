@@ -1,7 +1,7 @@
 A high level data structure that represents a circuit composed by gates and measurements.
 
 # Constructors
-* QGate(String name, Integer size, List ancilla)
+* QCircuit(String name, Integer size, List ancilla)
   * name (optional): Default = "UNNAMED". The name of the circuit. Has no effect in computation
   * size (optional): Default = None. The number of qubits used in this circuit. If None, the size will be calculated after adding the first list of gates
   * ancilla (optional): Default = []. List containing the value of the ancilla qubits used in this circuit
