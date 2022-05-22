@@ -8,14 +8,14 @@ On the other hand, QCircuit lets you define circuits composed of quantum gates, 
   * num_qubits: maximum number of qubits affected by the gate
   * num_bits: maximum number of classical bits affected by the gate
   * name: name of the gate, used for printing purposes
-* QCircuit(Integer num_qubits, Integer num_bits, String name, List<Bit> ancilla=None)
+* QCircuit(Integer num_qubits, Integer num_bits, String name, List\<Bit\> ancilla=None)
   * num_qubits: maximum number of qubits affected by the gate
   * num_bits: maximum number of classical bits affected by the gate
   * name: name of the gate, used for printing purposes
   * ancilla (optional): a list of n 0s and 1s. These are the initial values for the n most significant qubits used in the circuits, sorted from least to most significant. The remaining qubits would be initialized to 0. Defaults to None -> all qubits will be initialized to 0
 
 # Common methods
-* void add_operation(QuantumGate gate, List<Integer> targets=None, List<Integer> c_targets=None, List<Integer> outputs=None,
-                     Set<Integer> controls=None, Set<Integer> anticontrols=None,
-                     Set<Integer> c_controls=None, Set<Integer> c_anticontrols=None)
+* void add_operation(QuantumGate gate, List\<Integer\> targets=None, List\<Integer\> c_targets=None, List\<Integer\> outputs=None,
+                     Set\<Integer\> controls=None, Set\<Integer\> anticontrols=None,
+                     Set\<Integer\> c_controls=None, Set\<Integer\> c_anticontrols=None)
   * Adada
