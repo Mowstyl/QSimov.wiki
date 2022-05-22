@@ -31,7 +31,7 @@ On the other hand, QCircuit lets you define circuits composed of quantum gates, 
   * c_controls (optional): The id or a set of ids of the bits of the classical registry that will be used as controls when applying the gate/measurement. Classically speaking, the operation will be applied to the targets iff all the control bits have a value of 1. Defaults to None -> No control bits
   * c_anticontrols (optional): The id or a set of ids of the bits of the classical registry that will be used as anti-controls when applying the gate/measurement. Classically speaking, the operation will be applied to the targets iff all the anti-control bits have a value of 0. Defaults to None -> No anticontrol bits
 * List\<Dictionary\> get_operations()
-  * return -> List of python dictionaries containing the information of each operation that will be applied when using this QDesign, in the order in which they will be used
+  * return -> List of Python dictionaries containing the information of each operation that will be applied when using this QDesign, in the order in which they will be used
 * draw
   * Unimplemented. It will return a drawing of the QDesign in SVG formatting.
 
