@@ -1,10 +1,18 @@
-The most basic data structure available in QSimov is the QRegistry.
-If you want to try programming using the lowest level thing available, you can try!
-A list of the available methods is written here:
+The most basic data structures available in _QSimov_ are _QRegistry_ and _QSystem_. They are only available for simulators following _Doki_'s API.
+Both of them inherit from the _QStructure_ abstract class, and they provide access to almost the same functionality.
+The main difference between _QRegistry_ and _QSystem_ is that the first considers all qubits to be potentially entangled (exponential memory cost), while the latter considers them unentangled until after using multiple-qubit gates that can potentially entangle them (from linear up to exponential memory cost).
 
+A list of the available constructor and methods when using a _QStructure_ is written here:
 # Constructors
-* QRegistry(Integer nqbits)
-  * nqbits: Number of qubits available in this registry. Can't be changed
+* QStructure(Integer num_qubits, Module doki=None, Boolean verbose=False)
+  * num_qubits: Number of qubits available in this structure. Can't be changed
+  * doki (optional): Python module following _Doki_'s API to use. None -> import doki. Defaults to None
+  * verbose (optional): Whether to enable Doki's debug messages or not. Defaults to False
+You cannot directly instantiate a QStructure!
+Usage samples:
+* QRegistry(3)  # This creates a QRegistry with 3 available qubits
+* QSystem(1000) # This creates a QSystem with 1000 available qubits
+
 
 # Methods
 * Integer getSize()
