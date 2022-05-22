@@ -24,7 +24,7 @@ Usage samples:
   * gate: can be a String, a SimpleGate or a QGate. The gate to be applied to the specified qubit
   * targets (optional): The id or a list of ids of the qubits the gate will be applied to (on multiple qubit gates the order in which they appear may alter the results). Defaults to None -> Uses the less significant qubits available
   * controls (optional): The id or a set of ids of the qubits that will be used as controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the control bits have a value of 1. Defaults to None -> No control qubits
-  * anticontrols (optional): The id or a set of ids of the qubits that will be used as anti-controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the anti-control bits have a value of 0. Defaults to None -> No anticontrol qubits
+  * anticontrols (optional): The id or a set of ids of the qubits that will be used as anti-controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the anti-control bits have a value of 0. Defaults to None -> No anti-control qubits
   * num_threads: Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
   * return -> QStructure resultant of applying the gate to the previous QStructure
 * List\<Boolean\> measure(Set\<Integer\> ids, Producer\<Real\> random_generator=numpy.random.rand)
