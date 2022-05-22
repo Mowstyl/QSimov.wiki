@@ -9,7 +9,9 @@ A list of the available constructor and methods when using a _QStructure_ is wri
   * num_qubits: Number of qubits available in this structure. Can't be changed
   * doki (optional): Python module following _Doki_'s API to use. None -> import doki. Defaults to None
   * verbose (optional): Whether to enable Doki's debug messages or not. Defaults to False
+
 You cannot directly instantiate a QStructure!
+
 Usage samples:
 * QRegistry(3)  # This creates a QRegistry with 3 available qubits
 * QSystem(1000) # This creates a QSystem with 1000 available qubits
