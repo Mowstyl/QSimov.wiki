@@ -1,5 +1,6 @@
 The most basic data structures available in _QSimov_ are _QRegistry_ and _QSystem_. They are only available for simulators following _Doki_'s API.
 Both of them inherit from the _QStructure_ abstract class, and they provide access to almost the same functionality.
+
 The main difference between _QRegistry_ and _QSystem_ is that the first considers all qubits to be potentially entangled (exponential memory cost), while the latter considers them unentangled until after using multiple-qubit gates that can potentially entangle them (from linear up to exponential memory cost).
 
 A list of the available constructor and methods when using a _QStructure_ is written here:
