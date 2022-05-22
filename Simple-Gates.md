@@ -2,14 +2,14 @@ The class SimpleGate lets the user create and use quantum gates with a custom ma
 
 In order to create a new SimpleGate you have to call the next function:
 * void add_gate(String name, Function funct, Integer min_args, Integer max_args, Boolean has_invert_arg=False,
-                Boolean is_own_inverse=False, List\<String\> aliases=[], Boolean overwrite=False)
+                Boolean is_own_inverse=False, List\<String\> aliases=[ ], Boolean overwrite=False)
   * name: The name of the gate. It has to be unique (there can't be more than one gate with the same name)
   * funct: Function that receives between min_args and max_args arguments and returns the matrix representing this gate
   * min_args: Minimum number of arguments the funct function needs to work
   * max_args: Maximum number of arguments the funct function needs to work
   * has_invert_arg (optional): Whether the funct function has an argument that makes it return the inverse of the gate as its last argument or not. Defaults to False
   * is_own_inverse (optional): Whether the gate is its own inverse (like the Pauli gates and the Hadamard gate). Defaults to false
-  * aliases (optional): List containing other names the user may use to apply this gate (like ["X", "NOT"] for the "PauliX" gate). They have to be unique. Defaults to [] -> no aliases, it can only be used by its name
+  * aliases (optional): List containing other names the user may use to apply this gate (like ["X", "NOT"] for the "PauliX" gate). They have to be unique. Defaults to [ ] -> no aliases, it can only be used by its name
   * overwrite (optional): Whether to overwrite the data of a gate with the same name and/or the information pointed by an alias or not. Defaults to False
 
 After adding a new gate you may use its name/aliases as a valid string when applying/adding a gate to a QStructure or a QDesign.
