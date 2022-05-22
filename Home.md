@@ -13,7 +13,7 @@ When importing the QSimov module you will have some classes and functions availa
 * [SimpleGate](https://github.com/Mowstyl/QSimov/wiki/Simple-Gates): a class that represents a quantum gate
 * [QGate](https://github.com/Mowstyl/QSimov/wiki/Design-Data-Structures): a class that represents a quantum gate composed by smaller quantum gates
 * [QCircuit](https://github.com/Mowstyl/QSimov/wiki/Design-Data-Structures): a class that represents a quantum circuit
-* [Drewom](): a class that serves as the executor for quantum circuits
+* [Drewom](Drewom): a class that serves as the executor for quantum circuits
 
 # Functions
 * QRegistry superposition(QRegistry a, QRegistry b, Integer num_threads=-1, Boolean verbose=False)
