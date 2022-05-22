@@ -1,7 +1,7 @@
 The class FunctionalMatrix encapsulates a C Data Type from Doki that represents a matrix. Functional Matrices can be accessed like a numpy array ([row,column] notation).
 
 # Operators
-Uppercase letters denote Functional Matrices, while lowercase operands denote scalars.
+Both A and B are Functional Matrices, while s is a scalar.
 * A + B, matrix addition
 * A - B, matrix substraction
 * A \* B, entity-wise product
