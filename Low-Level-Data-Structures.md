@@ -20,43 +20,65 @@ Usage samples:
 # Common methods
 * Integer get_num_qubits()
   * return -> Number of qubits available in the quantum system
-* String toString()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
-  * return -> String representation of the state vector
-* List<Bit> measure(List<Bit> msk, Boolean remove)  # MODIFIES THE REGISTRY, IRREVERSIBLE
-  * msk: List of n bits, with n = number of qubits in the registry, where 0 means do nothing and 1 means measure that qubit
-  * remove (optional): Default = false. Whether or not to remove the measured qubits from the QRegistry after measuring it. Useful to save space
-  * return -> List with the result of the measurement of the qubits masked with a 1, in order.
 * QStructure apply_gate(QuantumGate gate, List<Integer> targets=None, Set<Integer> controls=None, Set<Integer> anticontrols=None, Integer num_threads=-1)
   * gate: can be a String or a QGate. The gate to be applied to the specified qubit
   * targets (optional): The id or a list of ids of the qubits the gate will be applied to (on multiple qubit gates the order in which they appear may alter the results). Defaults to None -> Uses the less significant qubits available
   * controls (optional): The id or a set of ids of the qubits that will be used as controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the control bits have a value of 1. Defaults to None -> No control qubits
   * anticontrols (optional): The id or a set of ids of the qubits that will be used as anti-controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the anti-control bits have a value of 0. Defaults to None -> No control qubits
   * num_threads: Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
-* NumpyArray<Complex> getState()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
-  * return -> List of complex numbers, the state vector of the registry
-* Boolean setState(Iterable<Complex> newState, Integer nqubits)  # MODIFIES THE REGISTRY, IRREVERSIBLE. SHOULDN'T BE USED FOR OTHER THAN DEBUG PURPOSES
-  * newState: an Iterable (list, set, etc) of 2^nqubits complex numbers. The new state of the registry
-  * nqubits: the number of qubits in the new state vector. QSimov doesn't check for size errors, so the user has to be sure that the new state is truly of size 2^nqubits
-  * return -> Boolean stating if the state could be set to the one provided
-* FunctionalMatrix densityMatrix()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
-  * return -> The density matrix of the CURRENT state vector, in the form of a functional matrix. If you delete or modify the registry in any way after getting the density matrix, it might have corrupted values or even throw an exception
-* FunctionalMatrix reducedDensityMatrix(Integer elem)  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
-  * elem: The id of the qubit to trace out from the system
-  * return -> The reduce density matrix of the CURRENT state vector after tracing out the specified element, in the form of a functional matrix. If you delete or modify the registry in any way after getting the reduced density matrix, it might have corrupted values or even throw an exception
-* Real reducedTrace(Integer elem)  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
-  * elem: The id of the qubit to trace out from the system
-  * return -> A real number with the trace of the reduced density matrix of the CURRENT state vector after tracing out the specified element
-* Real vnEntropy(Number base)  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
-  * base (optional): Default = 2. The base to use when calculating logarithms. The string "e" can be used to specify that base
+  * return -> QStructure resultant of applying the gate to the previous QStructure
+* List<Boolean> measure(Set<Integer> ids, Producer<Real> random_generator=numpy.random.rand)
+  * ids: The set of ids of the qubits to be measured
+  * random_generator (optional): Function that receives no arguments and returns a float number in [0, 1). Defaults to numpy.random.rand
+  * return -> Tuple with two elements:
+    * QStructure resultant of measuring the specified qubits in the previous QStructure
+    * List of the same size as the number of qubits in the original QStructure. The result of measuring the ith qubit is stored in the ith position of the list if said qubit has been measured. Otherwise None would be found in that position
+* Real prob(Integer id)
+  * id: The id of a qubit in the QStructure
+  * return -> The chance of getting 1 when measuring the specified qubit
+* NumpyArray<Complex> get_state(key=None, canonical=False)  # DO NOT USE FOR ANYTHING OTHER THAN DEBUG PURPOSES
+  * key: an Integer or a Python Slice
+  * canonical: whether to extract the hidden phase from the state vector or not before returning its values. Defaults to False
+  * return -> Numpy Array containing the specified (key) probability amplitudes of the system's state vector
+* Integer get_state_size()
+  * return -> Number of probability amplitudes stored in the QStructure. For a QRegistry it will always be 2^num_qubits. For a QSystem it might vary depending on the number of qubits potentially entangled, from 2 x num_qubits to 2^num_qubits
+* Boolean get_classic(Integer id)
+  * id: The id of a qubit in the QStructure
+  * return -> Value of a qubit that has previously been measured (only for QRegistry). If the qubit is in a coherent state, this returns None
+* QStructure clone(Integer num_threads=-1 xor Boolean deep=False)
+  * num_threads (only for QRegistry): Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
+  * deep (only for QSystem): Whether to make a deep copy or not. A deep copy has had all its internal data copied. Defaults to False
+  * return -> A copy of the current QStructure
+* void free()  # UNSTABLE FOR QSYSTEMS. FREEING A QSYSTEM CAN MAKE ALL ITS (NOT DEEP) CLONES AND CHILDREN ERROR
+  * Frees the allocated memory
+* Real[2] or List<Real[2]> get_bloch_coords(key=None)
+  * key: an Integer or a Python Slice. Default to None -> The ids of all the independent qubits in a coherent state
+  * return -> A pair or a list of pairs of real values, containing the coordinates in the Bloch sphere of the specified qubit ids
+* Figure or List<Figure> bloch(key=None)
+  * key: an Integer or a Python Slice. Default to None -> The ids of all the independent qubits in a coherent state
+  * return -> A matplotlib.pyplot.figure or a list of matplotlib.pyplot.figure, containing a drawing of the Bloch sphere of the specified qubit ids
+
+
+# QRegistry only
+The state vector of a QRegistry can also be accessed by using the list access notation [ ].
+
+* FunctionalMatrix density_matrix(canonical=False)  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
+  * canonical: whether to extract the hidden phase from the state vector or not before returning its values. Defaults to False
+  * return -> The density matrix of the current state. Freeing the QStructure can cause problems with the values in the matrix
+* Real get_entropy(Real base=2)  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
+  * base (optional): The base to use when calculating logarithms. The string "e" is a valid value. Defaults to 2
   * return -> A real number with the Von Neumann entropy of the system
-* Real[2] blochCoords()  # ONLY WITH 1 QUBIT REGISTRIES
-  * return -> Two real numbers, the coordinates of this qubit in the Bloch Sphere. If there are more than 1 qubit in this registry, None will be returned
-* Real[3] hopfCoords()  # ONLY WITH 1 QUBIT REGISTRIES
-  * return -> Three real numbers, the coordinates of this qubit in the Hoph 3-Sphere. If there are more than 1 qubit in this registry, None will be returned
-* NumpyArray<Complex> bra()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
+* NumpyArray<Complex> bra()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
   * return -> A vector with the Bra of the state vector
-* NumpyArray<Complex> ket()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES WITH TINY REGISTRIES
+* NumpyArray<Complex> ket()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
   * return -> A column vector with the Ket of the state vector
-* Real prob(Integer x)
-  * x: The number we want to get the odds
-  * return -> The probability of getting x when measuring all of the qubits in the registry
+
+# QSystem only
+* QRegistry as_qregistry(num_threads=-1, canonical=False)
+  * num_threads: Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
+  * canonical: whether to extract the hidden phase from the state vector or not before returning its values. Defaults to False
+  * return -> A QRegistry representing the same quantum state as the QSystem
+* Tuple<Integer> get_split_num_qubits()
+  * return -> Python tuple that contains the number of qubits in each group of qubits potentially entangled
+* Tuple<Integer> get_sizes()
+  * return -> Python tuple that contains the number of probability amplitudes representing each group of qubits potentially entangled
