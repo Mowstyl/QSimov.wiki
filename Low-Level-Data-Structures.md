@@ -49,7 +49,7 @@ Usage samples:
   * num_threads (only for QRegistry): Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
   * deep (only for QSystem): Whether to make a deep copy or not. A deep copy has had all its internal data copied. Defaults to False
   * return -> A copy of the current QStructure
-* void free()  # UNSTABLE FOR QSYSTEMS. FREEING A QSYSTEM CAN MAKE ALL ITS (NOT DEEP) CLONES AND CHILDREN ERROR
+* void free()  # UNSTABLE FOR QSYSTEMS. FREEING A QSYSTEM CAN MAKE ITS (NOT DEEP) CLONES AND CHILDREN ERROR
   * Frees the allocated memory
 * Real[2] or List<Real[2]> get_bloch_coords(key=None)
   * key: an Integer or a Python Slice. Default to None -> The ids of all the independent qubits in a coherent state
