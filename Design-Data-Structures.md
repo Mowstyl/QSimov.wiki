@@ -34,3 +34,8 @@ On the other hand, QCircuit lets you define circuits composed of quantum gates, 
   * return -> List of python dictionaries containing the information of each operation that will be applied when using this QDesign, in the order in which they will be used
 * draw
   * Unimplemented. It will return a drawing of the QDesign in SVG formatting.
+
+# QGate
+* QGate invert()
+  * return -> A QGate that is the inverse of the current QGate
+* QGate dagger() -> Alias for invert
