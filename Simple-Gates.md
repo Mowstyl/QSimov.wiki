@@ -2,7 +2,7 @@ The class SimpleGate lets the user create and use quantum gates with a custom ma
 
 In order to create a new SimpleGate you have to call the next function:
 * void add_gate(String name, Function funct, Integer min_args, Integer max_args, Boolean has_invert_arg=False,
-                Boolean is_own_inverse=False, List<String> aliases=[], Boolean overwrite=False)
+                Boolean is_own_inverse=False, List\<String\> aliases=[], Boolean overwrite=False)
   * name: The name of the gate. It has to be unique (there can't be more than one gate with the same name)
   * funct: Function that receives between min_args and max_args arguments and returns the matrix representing this gate
   * min_args: Minimum number of arguments the funct function needs to work
