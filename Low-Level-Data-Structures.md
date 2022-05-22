@@ -20,14 +20,14 @@ Usage samples:
 # Common methods
 * Integer get_num_qubits()
   * return -> Number of qubits available in the quantum system
-* QStructure apply_gate(QuantumGate gate, List<Integer> targets=None, Set<Integer> controls=None, Set<Integer> anticontrols=None, Integer num_threads=-1)
+* QStructure apply_gate(QuantumGate gate, List\<Integer\> targets=None, Set\<Integer\> controls=None, Set\<Integer\> anticontrols=None, Integer num_threads=-1)
   * gate: can be a String or a QGate. The gate to be applied to the specified qubit
   * targets (optional): The id or a list of ids of the qubits the gate will be applied to (on multiple qubit gates the order in which they appear may alter the results). Defaults to None -> Uses the less significant qubits available
   * controls (optional): The id or a set of ids of the qubits that will be used as controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the control bits have a value of 1. Defaults to None -> No control qubits
   * anticontrols (optional): The id or a set of ids of the qubits that will be used as anti-controls when applying the gate. Classically speaking, the gate will be applied to the targets iff all the anti-control bits have a value of 0. Defaults to None -> No control qubits
   * num_threads: Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
   * return -> QStructure resultant of applying the gate to the previous QStructure
-* List<Boolean> measure(Set<Integer> ids, Producer<Real> random_generator=numpy.random.rand)
+* List\<Boolean\> measure(Set\<Integer\> ids, Producer\<Real\> random_generator=numpy.random.rand)
   * ids: The set of ids of the qubits to be measured
   * random_generator (optional): Function that receives no arguments and returns a float number in [0, 1). Defaults to numpy.random.rand
   * return -> Tuple with two elements:
@@ -36,7 +36,7 @@ Usage samples:
 * Real prob(Integer id)
   * id: The id of a qubit in the QStructure
   * return -> The chance of getting 1 when measuring the specified qubit
-* NumpyArray<Complex> get_state(key=None, canonical=False)  # DO NOT USE FOR ANYTHING OTHER THAN DEBUG PURPOSES
+* NumpyArray\<Complex\> get_state(key=None, canonical=False)  # DO NOT USE FOR ANYTHING OTHER THAN DEBUG PURPOSES
   * key: an Integer or a Python Slice
   * canonical: whether to extract the hidden phase from the state vector or not before returning its values. Defaults to False
   * return -> Numpy Array containing the specified (key) probability amplitudes of the system's state vector
@@ -51,10 +51,10 @@ Usage samples:
   * return -> A copy of the current QStructure
 * void free()  # UNSTABLE FOR QSYSTEMS. FREEING A QSYSTEM CAN MAKE ITS (NOT DEEP) CLONES AND CHILDREN ERROR
   * Frees the allocated memory
-* Real[2] or List<Real[2]> get_bloch_coords(key=None)
+* Real[2] or List\<Real[2]\> get_bloch_coords(key=None)
   * key: an Integer or a Python Slice. Default to None -> The ids of all the independent qubits in a coherent state
   * return -> A pair or a list of pairs of real values, containing the coordinates in the Bloch sphere of the specified qubit ids
-* Figure or List<Figure> bloch(key=None)
+* Figure or List\<Figure\> bloch(key=None)
   * key: an Integer or a Python Slice. Default to None -> The ids of all the independent qubits in a coherent state
   * return -> A matplotlib.pyplot.figure or a list of matplotlib.pyplot.figure, containing a drawing of the Bloch sphere of the specified qubit ids
 
@@ -68,9 +68,9 @@ The state vector of a QRegistry can also be accessed by using the list access no
 * Real get_entropy(Real base=2)  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
   * base (optional): The base to use when calculating logarithms. The string "e" is a valid value. Defaults to 2
   * return -> A real number with the Von Neumann entropy of the system
-* NumpyArray<Complex> bra()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
+* NumpyArray\<Complex\> bra()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
   * return -> A vector with the Bra of the state vector
-* NumpyArray<Complex> ket()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
+* NumpyArray\<Complex\> ket()  # DO NOT USE FOR OTHER THAN DEBUG PURPOSES
   * return -> A column vector with the Ket of the state vector
 
 # QSystem only
@@ -78,7 +78,7 @@ The state vector of a QRegistry can also be accessed by using the list access no
   * num_threads: Number of threads to use (>= 1) or -1 (let OpenMP decide). Defaults to -1
   * canonical: whether to extract the hidden phase from the state vector or not before returning its values. Defaults to False
   * return -> A QRegistry representing the same quantum state as the QSystem
-* Tuple<Integer> get_split_num_qubits()
+* Tuple\<Integer\> get_split_num_qubits()
   * return -> Python tuple that contains the number of qubits in each group of qubits potentially entangled
-* Tuple<Integer> get_sizes()
+* Tuple\<Integer\> get_sizes()
   * return -> Python tuple that contains the number of probability amplitudes representing each group of qubits potentially entangled
