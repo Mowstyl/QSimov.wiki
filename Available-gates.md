@@ -209,12 +209,12 @@ The parameters are shown in order, so when using for example the U gate, it will
 | 0 | 0.5 - 0.5i | 0.5 + 0.5i | 0 |
 | 0 |      0     |      0     | 1 |
 
-## Issing XX coupling gate:
+## Ising XX coupling gate:
 * Description: 2-qubit gate that is implemented natively in some trapped-ion quantum computers
 * Aliases:
   * xx
-  * issingx
-  * issingxx
+  * isingx
+  * isingxx
 * Parameters:
   * ϕ: an angle
 * Matrix:
@@ -225,12 +225,12 @@ The parameters are shown in order, so when using for example the U gate, it will
 |        0        | -i*1/√2 |   1/√2  |        0       |
 | -i*e^(-iϕ)*1/√2 |    0    |    0    |      1/√2      |
 
-## Issing YY coupling gate:
+## Ising YY coupling gate:
 * Description: 2-qubit gate that is implemented natively in some trapped-ion quantum computers
 * Aliases:
   * yy
-  * issingy
-  * issingyy
+  * isingy
+  * isingyy
 * Parameters:
   * ϕ: an angle
 * Matrix:
@@ -241,12 +241,12 @@ The parameters are shown in order, so when using for example the U gate, it will
 |     0    | -i*sin(ϕ) |   cos(ϕ)  |     0    |
 | i*sin(ϕ) |     0     |     0     |  cos(ϕ)  |
 
-## Issing ZZ coupling gate:
+## Ising ZZ coupling gate:
 * Description: 2-qubit gate that is implemented natively in some trapped-ion quantum computers
 * Aliases:
   * zz
-  * issingz
-  * issingzz
+  * isingz
+  * isingzz
 * Parameters:
   * ϕ: an angle
 * Matrix:
